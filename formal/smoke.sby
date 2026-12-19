@@ -1,0 +1,15 @@
+[options]
+mode bmc
+depth 16
+
+[engines]
+smtbmc
+
+[script]
+read_verilog -formal project.v
+read_verilog -sv -formal smoke.sv
+prep -top smoke
+
+[files]
+src/project.v
+formal/smoke.sv
